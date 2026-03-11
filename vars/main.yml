@@ -1,0 +1,4 @@
+app_name: ensurify
+app_user: ensurify
+app_dir: /var/www/ensurify
+service_name: ensurify

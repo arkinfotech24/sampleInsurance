@@ -1,0 +1,11 @@
+[Unit]
+Description=Ensurify Sample Insurance App
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -m http.server 8080 --directory /var/www/ensurify
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+---
+- name: Create application user
+  ansible.builtin.user:
+    name: "{{ app_user }}"
+    state: present
+
+- name: Create application directory
+  ansible.builtin.file:
+    path: "{{ app_dir }}"
+    state: directory
+    owner: "{{ app_user }}"
+    group: "{{ app_user }}"

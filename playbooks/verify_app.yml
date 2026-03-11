@@ -1,0 +1,13 @@
+---
+- name: Verify Ensurify Deployment
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: Check if service is running
+      ansible.builtin.service_facts:
+
+    - name: Assert Ensurify service is active
+      ansible.builtin.assert:
+        that:
+          - "'ensurify.service' in ansible_facts.services"

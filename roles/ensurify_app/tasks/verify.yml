@@ -1,0 +1,10 @@
+---
+- name: Verify Ensurify homepage exists
+  ansible.builtin.stat:
+    path: "{{ app_dir }}/index.html"
+  register: homepage
+
+- name: Assert homepage exists
+  ansible.builtin.assert:
+    that:
+      - homepage.stat.exists

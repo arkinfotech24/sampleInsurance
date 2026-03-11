@@ -1,0 +1,23 @@
+---
+- name: Deploy Ensurify homepage
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: "{{ app_dir }}/index.html"
+    owner: "{{ app_user }}"
+    group: "{{ app_user }}"
+
+- name: Deploy systemd service
+  ansible.builtin.copy:
+    src: ensurify.service
+    dest: /etc/systemd/system/ensurify.service
+    mode: '0644'
+
+- name: Reload systemd
+  ansible.builtin.systemd:
+    daemon_reload: yes
+
+- name: Start Ensurify service
+  ansible.builtin.service:
+    name: ensurify
+    state: started
+    enabled: yes

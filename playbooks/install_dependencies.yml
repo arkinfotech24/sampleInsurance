@@ -1,0 +1,17 @@
+---
+- name: Install dependencies for Ensurify
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: Install required packages
+      ansible.builtin.yum:
+        name:
+          - httpd
+        state: present
+
+    - name: Ensure httpd is running
+      ansible.builtin.service:
+        name: httpd
+        state: started
+        enabled: yes
